@@ -7,6 +7,11 @@ rod simulation; [V11](notebooks/visualization/V11_viser_interactive_rendering.ip
 shows it inside the segmented tissue. Calibrated images and agent observations
 use Newton’s orthographic camera.
 
+**On GitHub**, open [V01 · SNEMI3D](notebooks/visualization/V01_data_SNEMI3D.ipynb)
+to see saved figures and measurements without running Python. GitHub’s file
+preview is static. Open the notebook in a trusted WebGL-capable Jupyter
+session for the embedded 3D player. Rerun the cells to use Python controls.
+
 From the repository root, install ReActSeg with all rendering engines and tests:
 
 ```bash

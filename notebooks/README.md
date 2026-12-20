@@ -5,6 +5,11 @@ It follows one voxel from HDF5 indexing to a physical object. Each lesson runs
 in a fresh kernel and links back here. See the [rendering contract](../docs/RENDERING.md)
 for file layouts, calibration, preset overrides and backend details.
 
+**Reading on GitHub:** all 15 notebooks include saved outputs. GitHub shows
+the figures and static snapshots. For orbit and playback, open the same
+notebook in a trusted Jupyter session, locally or in a GitHub Codespace.
+Rerun from the top to reconnect the section and instance controls.
+
 From the project root, `conda activate ras`, install `uv pip install -r notebooks/requirements.txt`
 for the lessons or `uv pip install -r requirements.txt` for all engines and tests,
 then launch `python -m jupyter lab notebooks`. Select **RAS · Python 3.15** on
@@ -29,6 +34,24 @@ files. Check the source and spacing printed in each lesson before measuring.
 Nothing is downloaded. A visibly labelled synthetic fixture exercises the lessons
 when tissue is unavailable. Missing calibration is never replaced with a literature
 value for measurements.
+
+## Refresh saved outputs
+
+From the repository root, with the environment and data paths set, run:
+
+```bash
+RAS_NOTEBOOK_PREVIEWS=1 jupyter nbconvert --execute --inplace \
+  --ExecutePreprocessor.kernel_name=ras --ExecutePreprocessor.timeout=300 \
+  --ExecutePreprocessor.record_timing=False \
+  '--ExecutePreprocessor.extra_arguments=["--IPKernelApp.exec_lines=import warp as _wp; _wp.config.log_level = _wp.LOG_WARNING; del _wp"]' \
+  notebooks/01_coordinates_and_instances.ipynb notebooks/visualization/V*.ipynb
+python -m pytest -q tests/test_curriculum.py
+```
+
+This replaces the saved results in the source notebooks. `RAS_NOTEBOOK_PREVIEWS=1`
+adds a separate PNG for each widget and Viser scene without removing the interactive
+output. Normal interactive runs skip the extra images. Review the data sources,
+including geometry in hidden layers, before sharing the results.
 
 ## Inspect the data
 - [V01 · SNEMI3D](visualization/V01_data_SNEMI3D.ipynb) — serial sections, gaps and provenance.

@@ -1,5 +1,7 @@
 """Section views use the same XYZ axes as the 3-D orthographic cameras."""
 
+import os
+
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import patheffects
@@ -252,5 +254,8 @@ def selector(roi, initial_id=None):
             draw_slice(ax, roi, at=z, ids=list(map(int, values)), isolate=isolated, config=config)
             plt.show()
 
+    if os.getenv("RAS_NOTEBOOK_PREVIEWS") == "1":
+        # GitHub cannot display the image stored inside the widget's output area.
+        update(choices.value, section.value, isolate.value)
     out = widgets.interactive_output(update, {"values": choices, "z": section, "isolated": isolate})
     return widgets.VBox([widgets.HBox([choices, widgets.VBox([section, isolate])]), out])

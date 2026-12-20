@@ -1,5 +1,6 @@
 """Shared geometry for Newton's inline ViewerViser and headless SensorCamera."""
 
+import os
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -213,14 +214,27 @@ class NewtonScene:
 
         from .viser import notebook_html
 
-        print(f"{self.title or 'Newton scene'} · {'index space' if self.index_space else 'XYZ nm'}")
+        title = (
+            f"{self.title or 'Newton scene'} · {'index space' if self.index_space else 'XYZ nm'}"
+        )
+        print(title)
         if not any(layer.xyz.size for layer in self.layers):
             print("No geometry to display.")
             return
-        if find_spec("viser") is None:
+        interactive = find_spec("viser") is not None
+        if not interactive or os.getenv("RAS_NOTEBOOK_PREVIEWS") == "1":
             from PIL import Image
 
+            # A separate PNG survives static viewers that select HTML and then strip the iframe.
+            renderer = self.config.renderer
+            scale = min(1, 720 / max(renderer.width, renderer.height))
+            size = {k: max(1, round(getattr(renderer, k) * scale)) for k in ("width", "height")}
+            preview = self.config.model_copy(update={"renderer": renderer.model_copy(update=size)})
+            display(
+                Image.fromarray(self.render(config=preview)),
+                metadata={"image/png": {"alt": f"Orthographic view: {title}"}},
+            )
+        if interactive:
+            display(HTML(notebook_html(self)))
+        else:
             print("Static SensorCamera view. Install the notebooks extra for interactive playback.")
-            display(Image.fromarray(self.render()))
-            return
-        display(HTML(notebook_html(self)))

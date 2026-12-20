@@ -149,8 +149,15 @@ Leave `scene` as the last expression in a cell for the Newton workshop-style
 player. The output embeds Viser’s WebGL client and recording in a full-width,
 400 px high frame. No `.viser` file, playback server or SSH tunnel is needed.
 Newton temporarily binds to loopback during recording and closes the viewer
-before display. The recording includes hidden geometry; clear outputs before
-sharing a notebook containing restricted data.
+before display. The recording includes hidden geometry. Do not publish
+outputs generated with restricted data.
+
+The [notebook refresh command](../notebooks/README.md#refresh-saved-outputs)
+sets `RAS_NOTEBOOK_PREVIEWS=1`. It saves an independent PNG before each
+interactive output so static renderers such as GitHub need no JavaScript.
+Selectors show their initial selection. 3D previews use the orthographic
+sensor at up to 720 pixels on the longest side and show the final pose for
+motion sequences. The full Viser recording is retained for trusted Jupyter.
 
 Drag to orbit, right-drag to pan, scroll to zoom and open **Scene tree** to
 change visibility. All layers and poses use a single bounding-box centre
@@ -278,7 +285,8 @@ selection, any intensity clipping, pitch, original ID, release, crop, transforms
 and scale bars. Protect the source arrays as data. A 300 dpi export does not
 increase EM resolution. See [V14](../notebooks/visualization/V14_scientific_figures.ipynb).
 
-Run `python -m pytest -q` for analytic geometry, metadata, device and notebook
-checks. `RAS_RUN_NOTEBOOKS=1 python -m pytest -q tests/test_curriculum.py`
-also executes clean notebooks in fresh kernels. Test both local data and a
-missing `RAS_DATA` directory. Optional engine tests require the relevant extras.
+Run `python -m pytest -q` for analytic geometry, metadata, device and saved
+notebook output checks. `RAS_RUN_NOTEBOOKS=1 python -m pytest -q tests/test_curriculum.py`
+also executes the lessons in fresh kernels without overwriting saved outputs.
+Test both local data and a missing `RAS_DATA` directory. Optional engine
+tests require the relevant extras.
