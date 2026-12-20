@@ -1,0 +1,79 @@
+schema_version: 1
+
+renderer:
+  backend: newton
+  device: cpu
+  width: 1280
+  height: 960
+  background: [0.035, 0.045, 0.065]
+
+coordinates:
+  array_order: zyx
+  geometry_order: xyz
+  physical_unit: nm
+  scene_unit: um
+  nm_per_scene_unit: 1000.0
+  voxel_origin: corner
+  sample_location: center
+  display_space: physical
+
+camera:
+  projection: orthographic
+  orientation: isometric
+  vertical_fov_nm: 3000
+  azimuth_deg: 45
+  elevation_deg: 30
+  fit_to_roi: true
+
+volume:
+  interpolation: trilinear
+  intensity_window: metadata
+  opacity: 0.35
+  ray_step: auto
+  transfer: [[0, 0], [1, 1]]
+  clip_plane: null
+
+segmentation:
+  interpolation: nearest
+  palette: deterministic
+  opacity: 0.45
+  show_reference: false
+
+surface:
+  opacity: 0.35
+  smooth: false
+  simplify: false
+  smoothing_nm: 8
+  simplify_nm: 12
+
+wiremesh:
+  enabled: false
+  line_width_px: 1.0
+
+skeleton:
+  enabled: true
+  radius_mode: physical
+  show_branches: true
+  show_endpoints: true
+
+gaussian:
+  enabled: false
+  confidence_scale: 2.0
+  opacity: 0.5
+
+physics:
+  show_rest_state: true
+  show_deformed_state: true
+  show_anchors: true
+  show_displacement: true
+
+annotations:
+  scale_bar: true
+  axis_labels: true
+  orientation_marker: true
+  instance_id: true
+  physical_dimensions: true
+
+output:
+  format: png
+  save_metadata: true

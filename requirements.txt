@@ -1,0 +1,7 @@
+# Full editable install from the repository root. The package loads requirements/base.txt.
+-e .
+-r requirements/notebooks.txt
+-r requirements/geometry.txt
+-r requirements/warp.txt
+-r requirements/physics.txt
+-r requirements/test.txt

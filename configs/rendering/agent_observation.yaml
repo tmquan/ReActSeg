@@ -1,0 +1,10 @@
+schema_version: 1
+renderer: {width: 128, height: 128, background: [0, 0, 0]}
+camera: {orientation: xy, fit_to_roi: false, vertical_fov_nm: 384}
+segmentation: {show_reference: false}
+annotations:
+  scale_bar: false
+  axis_labels: false
+  orientation_marker: false
+  instance_id: false
+  physical_dimensions: false

@@ -1,0 +1,4 @@
+# Newton lessons use Viser for inline 3D recordings and optional live picking.
+-r ../requirements/base.txt
+-r ../requirements/notebooks.txt
+-r ../requirements/physics.txt

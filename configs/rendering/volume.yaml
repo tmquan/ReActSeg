@@ -1,0 +1,5 @@
+schema_version: 1
+renderer: {backend: newton, width: 384, height: 320}
+volume:
+  transfer: [[0, 1], [0.3, 0.35], [0.65, 0.02], [1, 0]]
+  opacity: 0.14

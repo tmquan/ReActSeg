@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reactseg"
+version = "0.1.0"
+description = "ReActSeg scientific visualization and observation tools"
+requires-python = ">=3.11"
+dynamic = ["dependencies", "optional-dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements/base.txt"]}
+
+[tool.setuptools.dynamic.optional-dependencies]
+notebooks = {file = ["requirements/notebooks.txt", "requirements/physics.txt"]}
+geometry = {file = ["requirements/geometry.txt"]}
+warp = {file = ["requirements/warp.txt"]}
+physics = {file = ["requirements/physics.txt"]}
+test = {file = ["requirements/test.txt"]}
+
+[tool.setuptools]
+packages = ["ras", "ras.visualization", "ras.rendering_presets"]
+
+[tool.setuptools.package-dir]
+"ras.rendering_presets" = "configs/rendering"
+
+[tool.setuptools.package-data]
+"ras.rendering_presets" = ["*.yaml"]
+
+[tool.uv]
+# Editing a dependency group changes the editable distribution's metadata.
+cache-keys = [{file = "pyproject.toml"}, {file = "requirements/*.txt"}]
+
+[tool.ruff]
+line-length = 100

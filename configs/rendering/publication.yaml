@@ -1,0 +1,4 @@
+schema_version: 1
+renderer: {width: 2160, height: 810, background: [1, 1, 1]}
+camera: {orientation: xy}
+segmentation: {show_reference: true, opacity: 0.5}

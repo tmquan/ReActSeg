@@ -1,0 +1,10 @@
+numpy>=1.26
+scipy>=1.11
+h5py>=3.10
+matplotlib>=3.8
+scikit-image>=0.23
+scikit-learn>=1.4
+networkx>=3.2
+newton>=1.9,<2
+pydantic>=2.6
+PyYAML>=6

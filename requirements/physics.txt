@@ -1,0 +1,2 @@
+# Newton is in base; Viser provides inline recordings and live picking.
+viser>=1.1.1

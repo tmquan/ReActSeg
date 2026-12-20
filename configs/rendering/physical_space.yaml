@@ -1,0 +1,3 @@
+schema_version: 1
+coordinates: {display_space: physical}
+camera: {orientation: xz}

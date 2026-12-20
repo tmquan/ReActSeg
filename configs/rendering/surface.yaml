@@ -1,0 +1,4 @@
+schema_version: 1
+segmentation: {show_reference: true}
+surface: {opacity: 0.85}
+wiremesh: {enabled: true, line_width_px: 1.2}

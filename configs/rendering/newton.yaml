@@ -1,0 +1,6 @@
+schema_version: 1
+renderer: {backend: newton, device: cpu}
+# The workshop cable camera looks toward yaw 120°, pitch −22°.
+camera: {azimuth_deg: -60, elevation_deg: 22}
+physics: {show_displacement: true, show_anchors: true}
+surface: {opacity: 0.15}

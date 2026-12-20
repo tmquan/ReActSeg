@@ -1,0 +1,4 @@
+schema_version: 1
+segmentation: {show_reference: true}
+gaussian: {enabled: true, opacity: 0.42}
+renderer: {width: 640, height: 480}
